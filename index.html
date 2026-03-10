@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do Application</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <!-- header and navigation will update dynamically -->
+    <header id="app-header">
+        <h1>To-Do List</h1>
+        <div id="stats" class="hidden">
+            <span id="total-tasks">Total: 0</span>
+            <span id="completed-tasks">Done: 0</span>
+            <span id="pending-tasks">Pending: 0</span>
+            <select id="date-filter">
+                <option value="all">All</option>
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+            </select>
+        </div>
+        <div id="header-actions" class="hidden">
+            <div id="theme-toggle">
+                <img id="theme-icon" src="assets/icons/moon-icon.svg" alt="toggle theme" title="Toggle Theme" />
+            </div>
+            <button id="logout-btn" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Logout</button>
+        </div>
+    </header>
+
+    <!-- login/register container -->
+    <main id="auth-container">
+        <div class="form-wrapper">
+            <form id="login-form" class="auth-form active">
+                <h2>Login</h2>
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" autocomplete="username" required />
+                    <small class="error-msg" id="login-email-error"></small>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" autocomplete="current-password" required />
+                    <small class="error-msg" id="login-password-error"></small>
+                </div>
+                <button type="submit">Log In</button>
+                <p>Don't have an account? <a href="#" id="show-register">Register</a></p>
+            </form>
+
+            <form id="register-form" class="auth-form">
+                <h2>Register</h2>
+                <div class="form-group">
+                    <label for="register-name">Name</label>
+                    <input type="text" id="register-name" autocomplete="name" required />
+                    <small class="error-msg" id="register-name-error"></small>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" autocomplete="username" required />
+                    <small class="error-msg" id="register-email-error"></small>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" autocomplete="new-password" required />
+                    <small class="error-msg" id="register-password-error"></small>
+                </div>
+                <button type="submit">Create Account</button>
+                <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+            </form>
+        </div>
+    </main>
+
+    <!-- todo container, shown after auth -->
+    <main id="todo-container" class="hidden">
+        <!-- progress bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <p id="progress-text" class="progress-text">0 of 0 tasks completed</p>
+
+        <section class="task-input">
+            <input type="text" id="new-task" placeholder="Add a new task..." />
+            <button id="add-task" class="btn-primary">Add</button>
+            <button id="delete-selected" class="btn-danger">Delete Selected</button>
+        </section>
+        <ul id="task-list"></ul>
+    </main>
+
+    <!-- toast notification container -->
+    <div id="toast-container"></div>
+
+    <!-- modal for confirmations -->
+    <div id="modal-overlay" class="hidden"></div>
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modal-title">Confirm</h3>
+            <p id="modal-message"></p>
+            <div class="modal-actions">
+                <button id="modal-confirm" class="btn-danger">Confirm</button>
+                <button id="modal-cancel" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/utils.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>
